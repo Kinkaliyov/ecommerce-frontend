@@ -7,3 +7,38 @@
     font-weight: bold;
     margin-left: 5px;
 }
+
+
+        .list-group-item, .rating-filter {
+            cursor: pointer;
+        }
+        .list-group-item.active, .rating-filter.active {
+            font-weight: bold;
+            color: white;
+            background-color: black;
+        }
+
+        .user-link {
+          text-decoration: none; /* Убираем синюю линию */
+          color: inherit; /* Оставляем цвет текста по умолчанию */
+        }
+        
+        .cart-link {
+          text-decoration: none; /* Убираем синюю линию */
+          color: inherit; /* Оставляем цвет текста по умолчанию */
+        }
+        html, body {
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+      }
+      
+      .container {
+          flex: 1;
+      }
+      
+      footer {
+          margin-top: auto;
+      }
+  
+

@@ -22,15 +22,7 @@ body {
     margin-right: 10px;
   }
   
-  .product-card {
-    border: 1px solid #eee;
-    padding: 10px;
-    text-align: center;
-    border-radius: 8px;
-    background-color: #fff;
-    transition: 0.3s;
-  }
-  
+
   .product-card img {
     max-width: 100%;
     height: auto;
@@ -102,16 +94,8 @@ body {
   .input-style:focus {
      border-color: #f5f6f8;
   }
-  
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-body {
-    font-family: Arial, sans-serif;
-}
+
 
 .footer {
     background-color: #d43f3a;

@@ -1,95 +1,55 @@
-function renderOrders() {
-    const ordersContainer = document.getElementById("orders-container");
-    const orders = JSON.parse(localStorage.getItem("orders")) || [];
-  
-    if (orders.length === 0) {
-      ordersContainer.innerHTML = "<p>No orders placed yet.</p>";
-      return;
-    }
-  
-    const reversedOrders = orders.slice().reverse();
-    ordersContainer.innerHTML = "";
-  
-    reversedOrders.forEach(order => {
-      const orderDiv = document.createElement("div");
-      orderDiv.classList.add("order", "mb-4", "p-3", "border", "rounded", "position-relative");
-  
-      let orderHTML = `
-        <h4>Order ID: ${order.id}</h4>
-        <p><strong>Date:</strong> ${order.date}</p>
-        <table class="table table-striped">
-          <thead>
-            <tr>
-              <th scope="col">Image</th>
-              <th scope="col">Product Name</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Price</th>
-            </tr>
-          </thead>
-          <tbody>
-      `;
-  
-      let orderTotal = 0;
-  
-      order.items.forEach(item => {
-        const priceNum = parseFloat(item.price) || 0;
-        const totalItemPrice = priceNum * item.quantity;
-        orderTotal += totalItemPrice;
-  
-        orderHTML += `
-          <tr>
-            <td><img src="${item.image}" alt="${item.name}" style="max-width: 60px;"></td>
-            <td>${item.name}</td>
-            <td>${item.quantity}</td>
-            <td>$${totalItemPrice.toFixed(2)}</td>
-          </tr>
-        `;
-      });
-  
-      orderHTML += `
-          </tbody>
-        </table>
-  
-        <div class="text-end mt-3">
-          <strong>Total: $${orderTotal.toFixed(2)}</strong>
-        </div>
-      `;
-  
-      orderDiv.innerHTML = orderHTML;
-      ordersContainer.appendChild(orderDiv);
-    });
+function renderOrders(orders) {
+  const container = document.getElementById("orders-container");
+  const empty = document.getElementById("no-orders-message");
+
+  if (!orders.length) {
+    container.innerHTML = "";
+    if (empty) empty.style.display = "block";
+    return;
   }
-  
-  document.addEventListener("DOMContentLoaded", renderOrders);
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  document.addEventListener("DOMContentLoaded", () => {
-      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-      const usernameDisplay = document.getElementById('usernameDisplay');
-      const loginBtn = document.getElementById('loginBtn');
-      const logoutBtn = document.getElementById('logoutBtn');
-    
-      if (currentUser) {
-        
-        usernameDisplay.textContent = currentUser.username;
-        loginBtn.style.display = 'none';
-        logoutBtn.style.display = 'inline-block';
-      }
-    
-  
-      logoutBtn.addEventListener('click', () => {
-        localStorage.removeItem('currentUser');
-        window.location.reload(); 
-      });
-    });
+
+  if (empty) empty.style.display = "none";
+  container.innerHTML = orders
+    .map((order) => {
+      const items = (order.items || [])
+        .map((item) => {
+          const image = item.imageUrl
+            ? `<img src="${productImageSrc(item.productId)}" alt="" width="48" class="me-2">`
+            : "";
+          return `<li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>${image}${escapeHtml(item.productName)} × ${item.quantity}</span>
+              <span>${formatMoney(item.subtotal)}</span>
+            </li>`;
+        })
+        .join("");
+
+      return `
+        <article class="card mb-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <h2 class="h5 mb-1">Order #${order.id}</h2>
+              <span class="badge text-bg-secondary">${escapeHtml(order.status)}</span>
+            </div>
+            <p class="text-muted mb-2">${escapeHtml(order.createdAt || "")}</p>
+            <p class="mb-2">${escapeHtml(order.name)} ${escapeHtml(order.surname)}, ${escapeHtml(order.city)}, ${escapeHtml(order.address)}</p>
+            <p class="fw-bold">Total: ${formatMoney(order.totalPrice)}</p>
+            <ul class="list-group">${items}</ul>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!requireAuth()) return;
+  const container = document.getElementById("orders-container");
+  try {
+    const orders = await apiRequest("/api/orders/my", "GET");
+    renderOrders(orders);
+  } catch (error) {
+    if (container) {
+      container.innerHTML = `<p class="text-danger">${escapeHtml(error.message)}</p>`;
+    }
+  }
+});

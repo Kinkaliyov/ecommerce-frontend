@@ -1,84 +1,81 @@
+function renderMyProducts(products) {
+  const tbody = document.querySelector("tbody.tbody");
+  if (!products.length) {
+    tbody.innerHTML = `<tr><td colspan="8">You have no products yet.</td></tr>`;
+    return;
+  }
 
-
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-  const usernameDisplay = document.getElementById('usernameDisplay');
-  const loginBtn = document.getElementById('loginBtn');
-  const logoutBtn = document.getElementById('logoutBtn');
-
-  const tbody = document.querySelector('.tbody');
-  let products = [];
-
-  if (currentUser) {
-    usernameDisplay.textContent = currentUser.username;
-    loginBtn.style.display = 'none';
-    logoutBtn.style.display = 'inline-block';
-
-    // Загружаем персональные продукты пользователя
-    const userKey = `products_${currentUser.username}`;
-    products = JSON.parse(localStorage.getItem(userKey)) || [];
-
-    // Обновляем общий ключ "products" для редактирования
-    localStorage.setItem('products', JSON.stringify(products));
-
-    renderProducts();
-  } 
-
-  logoutBtn.addEventListener('click', () => {
-    localStorage.removeItem('products'); // только общие
-    localStorage.removeItem('cart');
-    localStorage.removeItem('currentUser');
-    window.location.reload();
-  });
-
-  // Кнопка "Добавить продукт"
-  document.getElementById('newProductBtn').addEventListener('click', () => {
-    localStorage.removeItem('editProductIndex');
-    window.location.href = './newproduct.html';
-  });
-
-  function renderProducts() {
-    tbody.innerHTML = '';
-    products.forEach((product, index) => {
-      tbody.innerHTML += `
+  tbody.innerHTML = products
+    .map((product) => {
+      const image = product.imageUrl
+        ? `<img src="${productImageSrc(product.id)}" alt="" width="56" class="product-thumb" data-image="${productImageSrc(product.id)}" style="cursor:pointer">`
+        : "";
+      return `
         <tr>
-          <td>${index + 1}</td>
-          <td>${product.brand}</td>
-          <td>${product.model}</td>
-          <td>${product.category}</td>
-          <td><img src="${product.imageUrl}" alt="Product Image" width="50"></td>
-          <td>${product.price}</td>
-          <td>${product.rating}</td>
+          <td>${product.id}</td>
+          <td>${escapeHtml(product.brand)}</td>
+          <td>${escapeHtml(product.model)}</td>
+          <td>${escapeHtml(product.categoryName || "")}</td>
+          <td>${image}</td>
+          <td>${formatMoney(product.price)}</td>
+          <td>${starRating(product.rating)}</td>
           <td>
-            <button class="btn btn-warning btn-sm edit-btn" data-index="${index}">Edit</button>
-            <button class="btn btn-danger btn-sm delete-btn" data-index="${index}">Delete</button>
+            <a class="btn btn-sm btn-warning" href="./newproduct.html?id=${product.id}">Edit</a>
+            <button class="btn btn-sm btn-danger" type="button" data-delete-id="${product.id}">Delete</button>
           </td>
         </tr>
       `;
-    });
+    })
+    .join("");
+}
 
-    // Обработчики кнопок
-    document.querySelectorAll('.edit-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const index = e.target.getAttribute('data-index');
-        localStorage.setItem('editProductIndex', index);
-        window.location.href = './newproduct.html';
-      });
-    });
+async function loadMyProducts() {
+  const products = await apiRequest("/api/products/my", "GET");
+  renderMyProducts(products);
+}
 
-    document.querySelectorAll('.delete-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const index = e.target.getAttribute('data-index');
-        products.splice(index, 1);
+function applyRoleGuard() {
+  const user = currentUser();
+  const canManageProducts = Boolean(
+    user && (user.role === "SELLER" || user.role === "ADMIN")
+  );
+  if (canManageProducts) return;
 
-        // Сохраняем обновление в персональный ключ и в products
-        localStorage.setItem(`products_${currentUser.username}`, JSON.stringify(products));
-        localStorage.setItem('products', JSON.stringify(products));
+  const button = document.getElementById("newProductBtn");
+  if (button) {
+    // Hide only: the markup stays untouched for SELLER/ADMIN accounts.
+    button.classList.add("d-none");
+  }
+}
 
-        renderProducts(); // Перерисовываем
-      });
-    });
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!requireAuth()) return;
+  applyRoleGuard();
+  const tbody = document.querySelector("tbody.tbody");
+
+  tbody.addEventListener("click", async (event) => {
+    const thumb = event.target.closest(".product-thumb");
+    if (thumb) {
+      document.querySelector(".imageInModal").src = thumb.dataset.image;
+      const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("imageModal"));
+      modal.show();
+      return;
+    }
+
+    const button = event.target.closest("[data-delete-id]");
+    if (!button) return;
+    if (!confirm("Delete this product?")) return;
+    try {
+      await apiRequest(`/api/products/${button.dataset.deleteId}`, "DELETE");
+      await loadMyProducts();
+    } catch (error) {
+      showError(error.message || "Could not delete the product");
+    }
+  });
+
+  try {
+    await loadMyProducts();
+  } catch (error) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-danger">${escapeHtml(error.message)}</td></tr>`;
   }
 });

@@ -33,6 +33,7 @@
       crossorigin="anonymous"
     ></script>
     <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="api.js" defer></script>
     <script src="userproducts.js" defer></script>
 
 
@@ -84,7 +85,7 @@
       
       <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
         <div class="container">
-          <a class="navbar-brand fw-bold" href="../home/home.html">E-commerce</a>
+          <a class="navbar-brand fw-bold" href="./home/home.html">E-commerce</a>
           <button
             class="navbar-toggler"
             type="button"
@@ -96,7 +97,7 @@
           <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
               <li class="nav-item">
-                <a class="nav-link active" href="../home/home.html">Home</a>
+                <a class="nav-link active" href="./home/home.html">Home</a>
               </li>
               <li class="nav-item"><a class="nav-link" href="./contact/contact.html">Contact</a></li>
               <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
@@ -113,11 +114,11 @@
               />
             </form>
             <div class="ms-3" id="userInfo">
-              <a href="../cart/cart.html " class="cart-link">
+              <a href="./cart/cart.html" class="cart-link">
                 <i class="bi bi-cart3"></i>
               </a>
   
-              <a class="user-link" href="../user.html">
+              <a class="user-link" href="./user.html">
                 <i class="bi bi-person"></i>
               </a>
   
@@ -129,13 +130,15 @@
                 style="display: none"
                 >Log out</a
               >
-              <a href="../login/login.html" class="btn btn-danger" id="loginBtn"
+              <a href="./login/login.html" class="btn btn-danger" id="loginBtn"
                 >Log in</a
               >
             </div>
           </div>
         </div>
       </nav>
+
+
 
 
     <section class="container my-4">
@@ -159,6 +162,11 @@
       </table>
   </section>
   
+
+
+
+
+
   <!-- Модальное окно для просмотра изображения -->
   <div class="modal fade imageModal" id="imageModal" tabindex="-1">
       <div class="modal-dialog">
@@ -173,6 +181,10 @@
           </div>
       </div>
   </div>
+
+
+
+  
   
 
 

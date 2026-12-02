@@ -29,7 +29,7 @@
 <body>
   <!-- Top Bar -->
   <div class="top-bar">Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%! 
-    <a href="/shop/shop.html"
+    <a href="../shop/shop.html"
     class="btn-success" 
     style="text-decoration-color: white; color: white;">  ShopNow</a></div>
 
@@ -43,29 +43,29 @@
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto">
           <li class="nav-item">
-            <a class="nav-link" href="/home/home.html">Home</a>
+            <a class="nav-link" href="../home/home.html">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/contact/contact.html">Contact</a>
+            <a class="nav-link" href="../contact/contact.html">Contact</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/about/about.html">About</a>
+            <a class="nav-link" href="../about.html">About</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/sign up/create.html">Sign up</a>
+            <a class="nav-link" href="../createaccount/createaccount.html">Sign up</a>
           </li>
           <li class="nav-item">
-            <a class="btn btn-danger" href="/shop/shop.html">Shop</a>
+            <a class="btn btn-danger" href="../shop/shop.html">Shop</a>
           </li>
         </ul>
         <input placeholder="What are you looking for?" class="input-style" type="text">
         <i class="bi bi-search"></i>
         <div class="ms-3" id="userInfo">
-          <a href="/cart/cart.html" class="cart-link"><i class="bi bi-cart3"></i></a>
-          <a href="/user/user.html" class="user-link"><i class="bi bi-person"></i></a>
+          <a href="../cart/cart.html" class="cart-link"><i class="bi bi-cart3"></i></a>
+          <a href="../user.html" class="user-link"><i class="bi bi-person"></i></a>
           <span id="usernameDisplay"></span>
           <a href="#" class="btn btn-danger" id="logoutBtn" style="display: none;">Log out</a>
-          <a href="/login/login.html" class="btn btn-danger" id="loginBtn">Log in</a>
+          <a href="../login/login.html" class="btn btn-danger" id="loginBtn">Log in</a>
         </div>
       </div>
     </div>
@@ -86,20 +86,8 @@
           <option value="rate">Rating</option>
         </select>
         <h4>Category</h4>
-        <ul class="list-unstyled" id="categoryList">
-          <li class="category-item">Clothing</li>
-          <li class="category-item">Footwear</li>
-          <li class="category-item">Accessories</li>
-          <li class="category-item">Tablets</li>
-        </ul>
-        <h4>Rate</h4>
-        <div id="ratingFilters">
-          <div class="star-filter" data-rate="5">⭐⭐⭐⭐⭐</div>
-          <div class="star-filter" data-rate="4">⭐⭐⭐⭐</div>
-          <div class="star-filter" data-rate="3">⭐⭐⭐</div>
-          <div class="star-filter" data-rate="2">⭐⭐</div>
-          <div class="star-filter" data-rate="1">⭐</div>
-        </div>
+        <ul class="list-unstyled" id="categoryList"></ul>
+   
       </div>
       <!-- Products -->
       <div class="col-md-9">
@@ -113,6 +101,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
 
   <!-- Custom JS -->
+  <script src="../api.js"></script>
   <script src="shop1.js"></script>
 </body>
 </html>

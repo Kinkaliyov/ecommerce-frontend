@@ -34,6 +34,7 @@
     ></script>
     <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
 
+    <script src="api.js" defer></script>
     <script src="newproduct.js" defer></script>
 
 
@@ -106,11 +107,11 @@
               />
             </form>
             <div class="ms-3" id="userInfo">
-              <a href="../cart/cart.html " class="cart-link">
+              <a href="./cart/cart.html" class="cart-link">
                 <i class="bi bi-cart3"></i>
               </a>
   
-              <a class="user-link" href="../user.html">
+              <a class="user-link" href="./user.html">
                 <i class="bi bi-person"></i>
               </a>
   
@@ -122,7 +123,7 @@
                 style="display: none"
                 >Log out</a
               >
-              <a href="../login/login.html" class="btn btn-danger" id="loginBtn"
+              <a href="./login/login.html" class="btn btn-danger" id="loginBtn"
                 >Log in</a
               >
             </div>
@@ -162,29 +163,29 @@
 
                     <div>
                         <label class="form-label">Description</label>
-                        <textarea class="form-control descriptionInput" rows="3" required name="description"></textarea>
+                        <textarea class="form-control descriptionInput" rows="3" maxlength="1000" required name="description"></textarea>
                         <div class="invalid-feedback">Please enter the description</div>
                     </div>
 
 
                     <div>
                         <label class="form-label">Price</label>
-                        <input type="number" class="form-control priceInput" required name="price">
+                        <input type="number" class="form-control priceInput" step="0.01" min="0.01" required name="price">
                         <div class="invalid-feedback">Please enter the price</div>
                     </div>
 
 
                     <div>
                         <label class="form-label">Rating</label>
-                        <input type="number" class="form-control rateInput" min="1" max="100" required name="rate">
-                        <div class="invalid-feedback">Please enter a rating (1-5)</div>
+                        <input type="number" class="form-control rateInput" min="0" max="5" step="0.1" name="rate">
+                        <div class="invalid-feedback">Please enter a rating between 0 and 5</div>
                     </div>
 
 
                     <div>
-                        <label class="form-label">Image URL</label>
-                        <input type="url" class="form-control imageInput " required name="imageUrl">
-                        <div class="invalid-feedback">Please enter the image URL</div>
+                        <label class="form-label">Product image (JPG/PNG, max 5MB)</label>
+                        <input type="url" class="form-control imageInput" required name="imageUrl">
+                        <div class="invalid-feedback">Please choose a JPG or PNG image up to 5MB</div>
                     </div>
 
 

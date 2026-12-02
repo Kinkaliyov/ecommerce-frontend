@@ -202,6 +202,10 @@ input.form-control{
     border-bottom-right-radius: 0;
 }
 
+
+
+
+
 .user-link {
     text-decoration: none; /* Убираем синюю линию */
     color: inherit; /* Оставляем цвет текста по умолчанию */

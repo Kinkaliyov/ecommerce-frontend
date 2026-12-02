@@ -1,98 +1,86 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-    const usernameDisplay = document.getElementById('usernameDisplay');
-    const loginBtn = document.getElementById('loginBtn');
-    const logoutBtn = document.getElementById('logoutBtn');
-  
-    if (currentUser) {
-      // Отображаем имя пользователя и кнопку "Log out"
-      usernameDisplay.textContent = currentUser.username;
-      loginBtn.style.display = 'none';
-      logoutBtn.style.display = 'inline-block';
+function readProductId() {
+  return new URLSearchParams(window.location.search).get("id");
+}
+
+function renderProduct(product) {
+  const title = productTitle(product);
+  document.getElementById("product-title").textContent = title;
+  document.getElementById("product-price").textContent = formatMoney(product.price);
+  document.getElementById("product-rating").textContent = `${starRating(product.rating)} (${product.rating ?? 0})`;
+  document.getElementById("product-description").textContent = product.description || "";
+
+  const image = document.getElementById("product-image");
+  if (product.imageUrl) {
+    image.src = productImageSrc(product.id);
+    image.alt = title;
+  } else {
+    image.removeAttribute("src");
+    image.alt = "No image";
+  }
+
+  const button = document.getElementById("add-to-cart");
+  button.dataset.productId = product.id;
+}
+
+function renderRelated(products, current) {
+  const row = document.querySelector(".related-items .row");
+  if (!row) return;
+  const related = products
+    .filter((product) => product.id !== current.id && product.categoryId === current.categoryId)
+    .slice(0, 4);
+
+  row.innerHTML = related.length
+    ? related
+        .map((product) => {
+          const title = escapeHtml(productTitle(product));
+          const image = product.imageUrl
+            ? `<img src="${productImageSrc(product.id)}" class="img-fluid rounded" alt="${title}">`
+            : "";
+          return `
+            <div class="col-md-3 related-product">
+              <a href="./productpage.html?id=${product.id}">${image}</a>
+              <p class="mt-2">${title}</p>
+              <p class="text-danger">${formatMoney(product.price)}</p>
+              <p class="rating">${starRating(product.rating)}</p>
+            </div>
+          `;
+        })
+        .join("")
+    : `<div class="col-12"><p class="text-muted">No related products.</p></div>`;
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const id = readProductId();
+  const button = document.getElementById("add-to-cart");
+  if (!id) {
+    document.getElementById("product-title").textContent = "Product not found";
+    return;
+  }
+
+  button.addEventListener("click", async () => {
+    if (!localStorage.getItem("token")) {
+      redirectToLogin();
+      return;
     }
-  
-    // Функция выхода из аккаунта
-    logoutBtn.addEventListener('click', () => {
-      localStorage.removeItem('currentUser');
-      window.location.reload(); // Перезагрузка страницы
-    });
+    try {
+      await apiRequest("/api/cart/items", "POST", {
+        productId: Number(button.dataset.productId),
+        quantity: 1,
+      });
+      alert("Added to cart");
+    } catch (error) {
+      showError(error.message || "Could not add the product to the cart");
+    }
   });
-  
 
-
-
-
-  // Функция для получения параметра из URL<script>
-
-  document.addEventListener("DOMContentLoaded", function () {
-    function getQueryParam(name) {
-      const urlParams = new URLSearchParams(window.location.search);
-      return urlParams.get(name);
-    }
-
-    const products = JSON.parse(localStorage.getItem("products")) || [];
-    const staticProducts = [
-      { id: 1, model: "Calcius Magnesium plus", price: 19.99, rating: 5, 
-        imageUrl: "https://cdn.dsmcdn.com/mnresize/1200/1800/ty1582/prod/QC/20241009/11/9974e13d-ad2a-332b-b116-ad5f7e1ba7a7/1_org_zoom.jpg",
-         category: "Vitamins", description: "Calcium & Magnesium supplement." },
-      { id: 2, model: "Biotin 5000 Mg 50 K", price: 89.99, rating: 4, imageUrl: "https://cdn.dsmcdn.com/mnresize/1200/1800/ty1582/prod/QC/20241009/11/b10cec6e-992a-3264-8ca1-1cac8fe35708/1_org_zoom.jpg", category: "Vitamins", description: "Supports hair and nail growth." },
-      { id: 3, model: "Vitamin D3 1000 iu", price: 79.99, rating: 5, imageUrl: "https://cdn.dsmcdn.com/mnresize/1200/1800/ty1641/prod/QC/20250221/14/01094d46-50e1-379d-bd38-4a074521c06a/1_org_zoom.jpg", category: "Vitamins", description: "Supports hair and nail growth." },
-      { id: 4, model: "Magnesium Citrate", price: 79.99, rating: 5, imageUrl: "https://cdn.dsmcdn.com/mnresize/1200/1800/ty1544/product/media/images/ty1543/prod/QC/20240914/18/12c65036-70dd-369d-ad75-c5bab0c9a705/1_org_zoom.jpg", category: "Minerals", description: "Supports hair and nail growth." },
-      { id: 5, model: "Fellas Protein Bars", price: 79.99, rating: 4, imageUrl: "https://cdn.dsmcdn.com/mnresize/1200/1800/ty1210/product/media/images/prod/SPM/PIM/20240315/13/fe94d8cd-da7f-3180-9b2e-4c1ec600a423/1_org_zoom.jpg", category: "Proteins", description: "Supports hair and nail growth." },
-      { id: 6, model: "Dna Nutrition Creatine", price: 79.99, rating: 5, imageUrl: "https://cdn.dsmcdn.com/mnresize/1200/1800/ty1651/prod/QC/20250319/17/1343dc5d-5178-3f66-9c76-595e73805157/1_org_zoom.jpg", category: "Supplements", description: "Supports hair and nail growth." }
-    ];
-    
-
-    const allProducts = [...staticProducts, ...products];
-
-    const productId = getQueryParam("id");
-    const product = allProducts.find(p => p.id == productId);
-
-    if (product) {
-      document.getElementById("product-image").src = product.imageUrl;
-      document.getElementById("product-title").textContent = product.model;
-      document.getElementById("product-price").textContent = `$${product.price}`;
-      document.getElementById("product-rating").textContent =
-        "★".repeat(product.rating) + "☆".repeat(5 - product.rating);
-      document.getElementById("product-description").textContent = product.description;
-    } else {
-      document.body.innerHTML = "<h2 class='text-center text-danger'>Product not found</h2>";
-    }
-  });
-
-  // Функция для добавления товара в корзину
-
-
-
-
-  document.addEventListener("DOMContentLoaded", function () {
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-  
-    // Получаем кнопку "Add to cart"
-    const button = document.getElementById("add-to-cart");
-    
-    button.addEventListener("click", function () {
-        // Получаем информацию о товаре
-        const title = document.getElementById("product-title").innerText;
-        const price = parseFloat(document.getElementById("product-price").innerText.replace("$", ""));
-        const image = document.getElementById("product-image").src;
-
-      
-        // Создаем объект с товаром
-        const product = { title, price, image, quantity: 1 };
-  
-        // Проверяем, есть ли уже товар в корзине
-        const existingProduct = cart.find((item) => item.title === title);
-        if (existingProduct) {
-            existingProduct.quantity += 1; // Если товар уже есть, увеличиваем количество
-        } else {
-            cart.push(product); // Если товара нет в корзине, добавляем его
-        }
-  
-        // Сохраняем корзину в localStorage
-        localStorage.setItem("cart", JSON.stringify(cart));
-
-        // Уведомление, что товар добавлен в корзину
-        alert("Product added to cart!");
-    });
+  try {
+    const [product, products] = await Promise.all([
+      apiRequest(`/api/products/${id}`, "GET"),
+      apiRequest("/api/products", "GET"),
+    ]);
+    renderProduct(product);
+    renderRelated(products, product);
+  } catch (error) {
+    document.getElementById("product-title").textContent = error.message;
+  }
 });

@@ -33,6 +33,7 @@
     ></script>
     <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
 
+<script src="../api.js"></script>
 <script src="./checkout.js"></script>
 
 
@@ -93,7 +94,7 @@
 
 
             <div class="ms-3" id="userInfo">
-                <a href="../cart/cart.html " class="cart-link">
+                <a href="../cart/cart.html" class="cart-link">
                   <i class="bi bi-cart3"></i>
                 </a>
     
@@ -133,21 +134,24 @@
             <div class="col-6 row g-2">
               <div class="col-md-10">
                 <label for="validationCustom01" class="form-label">First name</label>
-                <input name="name" type="text" class="form-control" id="validationCustom01" value="" required>
+                <input name="name" type="text" class="form-control" id="validationCustom01" 
+                value="" required>
                 <div class="valid-feedback">
                   Looks good!
                 </div>
               </div>
               <div class="col-md-10">
                 <label for="validationCustom02" class="form-label">Last name</label>
-                <input name="surname" type="text" class="form-control" id="validationCustom02" value="" required>
+                <input name="surname" type="text" class="form-control" id="validationCustom02"
+                 value="" required>
                 <div class="valid-feedback">
                   Looks good!
                 </div>
               </div>
               <div class="col-md-10">
                 <label for="validationCustom04" class="form-label">State</label>
-                <select name="state" class="form-select" id="validationCustom04" required>
+                <select name="state" class="form-select" id="validationCustom04" 
+                required>
                   <option selected disabled value="">Choose...</option>
                   <option>Azerbaijan</option>
                   <option>Turkey</option>
@@ -159,15 +163,15 @@
                 </div>
               </div>
               <div class="col-md-10">
-                <label for="validationCustom03" class="form-label">City</label>
-                <input name="city" type="text" class="form-control" id="validationCustom03" required>
+                <label for="checkoutCity" class="form-label">City</label>
+                <input name="city" type="text" class="form-control" id="checkoutCity" required>
                 <div class="invalid-feedback">
                   Please provide a valid city.
                 </div>
               </div>
               <div class="col-md-10">
-                <label for="validationCustom03" class="form-label">Address</label>
-                <input name="address" type="text" class="form-control" id="validationCustom03" required>
+                <label for="checkoutAddress" class="form-label">Address</label>
+                <input name="address" type="text" class="form-control" id="checkoutAddress" required>
                 <div class="invalid-feedback">
                   Please provide a valid Address.
                 </div>
@@ -180,22 +184,22 @@
                 </div>
               </div>
               <div class="col-md-10">
-                <label for="validationCustom03" class="form-label">Tel</label>
-                <input name="tel" type="tel" class="form-control" id="validationCustom03" required>
+                <label for="checkoutPhone" class="form-label">Tel</label>
+                <input name="tel" type="tel" class="form-control" id="checkoutPhone" required>
                 <div class="invalid-feedback">
                   Please provide a valid Telephon number.
                 </div>
               </div>
               <div class="col-md-10">
-                <label for="validationCustom03" class="form-label">Email</label>
-                <input name="email" type="email" class="form-control" id="validationCustom03" required>
+                <label for="checkoutEmail" class="form-label">Email</label>
+                <input name="email" type="email" class="form-control" id="checkoutEmail" required>
                 <div class="invalid-feedback">
                   Please provide a valid Email.
                 </div>
               </div>
               <div class="col-12">
                 <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                  <input class="form-check-input" type="checkbox" value="" id="invalidCheck">
                   <label class="form-check-label" for="invalidCheck">
                     Agree to terms and conditions
                   </label>
@@ -226,8 +230,8 @@
                     alt="">
                 </div>
                 <div class="col mb-4 my-3">
-                  <label for="validationCustom01" class="form-label">Card number</label>
-                  <input name="cardNumber" type="number" class="form-control" id="validationCustom01" value="" required>
+                  <label for="cardNumberId" class="form-label">Card number</label>
+                  <input name="cardNumber" type="number" class="form-control" id="cardNumberId" value="">
                   <div class="valid-feedback">
                     Looks good!
                   </div>
@@ -236,15 +240,6 @@
 
 
                 <div class="row">
-                  <!-- <div class="col">
-                    <div class="">
-                      <label for="expirationMM" class="form-label">Expiration (MM)</label>
-                      <input name="expirationMM" type="date" class="form-control" id="expirationMM" required>
-                      <div class="valid-feedback">
-                        Looks good!
-                      </div>
-                    </div>
-                  </div> -->
 
 
                   <div class="col">
@@ -257,7 +252,7 @@
 
                       <div class="col">  
  
-                    <select name="expirationMM" class="form-select" id="expirationMM" required>
+                    <select name="expirationMM" class="form-select" id="expirationMM">
                       <option value="">Select Month</option>
                       <option value="01">January</option>
                       <option value="02">February</option>
@@ -278,7 +273,7 @@
 
                 <div class="col">
                   <label for="expirationDay" class="form-label">Day</label>
-                  <select name="expirationDay" class="form-select" id="expirationDay" required>
+                  <select name="expirationDay" class="form-select" id="expirationDay">
                     <option value="">Select Day</option>
                     <option value="01">01</option>
                     <option value="02">02</option>
@@ -326,14 +321,14 @@
                   <div class="col">
                     <div class="">
                       <label for="expirationYY" class="form-label">Expiration (YY)</label>
-                      <input name="expirationYY" type="number" class="form-control" id="expirationYY" required>
+                      <input name="expirationYY" type="number" class="form-control" id="expirationYY">
                     
                     </div>
                   </div>
                   <div class="col">
                     <div class="">
-                      <label for="validationCustom01" class="form-label">Card security code</label>
-                      <input name="cardSecurityCode" type="number" class="form-control" id="validationCustom01" value="" required>
+                      <label for="cardCvvId" class="form-label">Card security code</label>
+                      <input name="cardSecurityCode" type="number" class="form-control" id="cardCvvId" value="">
                  
                     </div>
                   </div>

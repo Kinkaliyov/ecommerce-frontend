@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>E-commerce</title>
 
-    <link rel="stylesheet" href="./home.css" />
+    <link rel="stylesheet" href="./home/home.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -37,6 +37,7 @@
     ></script>
     <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
 
+    <script src="./api.js"></script>
     <script src="./productpage.js" ></script>
 
     <style>
@@ -125,11 +126,11 @@
   <body>
     <div class="bg-danger text-white text-center py-2">
       Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!
-      <a href="../shop/shop.html" class="text-white fw-bold">ShopNow</a>
+      <a href="./shop/shop.html" class="text-white fw-bold">ShopNow</a>
     </div>
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="#">E-commerce</a>
+        <a class="navbar-brand fw-bold" href="./home/home.html">E-commerce</a>
         <button
           class="navbar-toggler"
           type="button"
@@ -141,21 +142,21 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link active" href="#">Home</a>
+              <a class="nav-link active" href="./home/home.html">Home</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="../contact/contact.html">Contact</a>
+              <a class="nav-link" href="./contact/contact.html">Contact</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="../about.html">About</a>
+              <a class="nav-link" href="./about.html">About</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="../createaccount/createaccount.html"
+              <a class="nav-link" href="./createaccount/createaccount.html"
                 >Sign Up</a
               >
             </li>
             <li class="nav-item">
-              <a class="btn btn-danger text-white" href="../shop/shop.html"
+              <a class="btn btn-danger text-white" href="./shop/shop.html"
                 >Shop</a
               >
             </li>
@@ -164,11 +165,11 @@
             <input class="form-control" type="search" placeholder="Search" />
           </form>
           <div class="ms-3" id="userInfo">
-            <a href="../cart/cart.html " class="cart-link">
+            <a href="./cart/cart.html" class="cart-link">
               <i class="bi bi-cart3"></i>
             </a>
 
-            <a class="user-link" href="../user.html">
+            <a class="user-link" href="./user.html">
               <i class="bi bi-person"></i>
             </a>
 
@@ -180,7 +181,7 @@
               style="display: none"
               >Log out</a
             >
-            <a href="../login/login.html" class="btn btn-danger" id="loginBtn"
+            <a href="./login/login.html" class="btn btn-danger" id="loginBtn"
               >Log in</a
             >
           </div>
@@ -236,25 +237,25 @@
             <div class="col-md-3 related-product">
               <img src="https://cdn.dsmcdn.com/mnresize/1200/1800/ty1582/prod/QC/20241009/12/caa87d88-031a-3035-9dc9-21c3ba87b1db/1_org_zoom.jpg" class="img-fluid rounded" alt="Related Product 1">
               <p class="mt-2">Related Product 1</p>
-              <p class="text-danger">$120 <span class="text-muted text-decoration-line-through">$160</span></p>
+              <p class="text-danger">$120.00 <span class="text-muted text-decoration-line-through">$160.00</span></p>
               <p class="rating">★★★★★ (25)</p>
             </div>
             <div class="col-md-3 related-product">
               <img src="https://cdn.dsmcdn.com/mnresize/1200/1800/ty1582/prod/QC/20241009/11/9974e13d-ad2a-332b-b116-ad5f7e1ba7a7/1_org_zoom.jpg" class="img-fluid rounded" alt="Related Product 2">
               <p class="mt-2">Related Product 2</p>
-              <p class="text-danger">$960 <span class="text-muted text-decoration-line-through">$1160</span></p>
+              <p class="text-danger">$960.00 <span class="text-muted text-decoration-line-through">$1160.00</span></p>
               <p class="rating">★★★★☆ (18)</p>
             </div>
             <div class="col-md-3 related-product">
               <img src="https://cdn.dsmcdn.com/mnresize/1200/1800/ty1581/prod/QC/20241009/11/bedf0cf5-775b-3727-9ef5-378a62af2613/1_org_zoom.jpg" class="img-fluid rounded" alt="Related Product 3">
               <p class="mt-2">Related Product 3</p>
-              <p class="text-danger">$370 <span class="text-muted text-decoration-line-through">$400</span></p>
+              <p class="text-danger">$370.00 <span class="text-muted text-decoration-line-through">$400.00</span></p>
               <p class="rating">★★★☆☆ (12)</p>
             </div>
             <div class="col-md-3 related-product">
               <img src="https://cdn.dsmcdn.com/mnresize/1200/1800/ty1582/prod/QC/20241009/11/b10cec6e-992a-3264-8ca1-1cac8fe35708/1_org_zoom.jpg" class="img-fluid rounded" alt="Related Product 4">
               <p class="mt-2">Related Product 4</p>
-              <p class="text-danger">$160 <span class="text-muted text-decoration-line-through">$170</span></p>
+              <p class="text-danger">$160.00 <span class="text-muted text-decoration-line-through">$170.00</span></p>
               <p class="rating">★★★★★ (30)</p>
             </div>
           </div>
@@ -325,18 +326,18 @@
             <h4>Download App</h4>
             <p>Save $3 with App New User Only</p>
             <img
-              src="../images/Qrcode 1.png"
+              src="./images/Qrcode 1.png"
               alt="QR Code"
               class="img-fluid mb-2 app"
             />
             <div>
               <img
-                src="../images/GooglePlay.png"
+                src="./images/GooglePlay.png"
                 alt="Google Play"
                 class="img-fluid app"
               />
               <img
-                src="../images/download-appstore.png"
+                src="./images/download-appstore.png"
                 alt="App Store"
                 class="img-fluid app"
               />

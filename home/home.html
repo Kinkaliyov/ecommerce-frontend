@@ -36,6 +36,7 @@
       crossorigin="anonymous"
     ></script>
     <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="../api.js"></script>
     <script src="./home.js"></script>
   </head>
   <body>
@@ -43,14 +44,17 @@
       Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!
       <a href="../shop/shop.html" class="text-white fw-bold">ShopNow</a>
     </div>
+    
+
+    
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="#">E-commerce</a>
+        <a class="navbar-brand fw-bold" href="./home.html">E-commerce</a>
       
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link active" href="#">Home</a>
+              <a class="nav-link active" href="./home.html">Home</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="../contact/contact.html">Contact</a>
@@ -75,7 +79,7 @@
 
           
           <div class="ms-5" id="userInfo">
-            <a href="../cart/cart.html " class="cart-link">
+            <a href="../cart/cart.html" class="cart-link">
               <i class="bi bi-cart3"></i>
             </a>
 
@@ -91,7 +95,14 @@
               style="display: none"
               >Log out</a
             >
-            <a href="../login/login.html" class="btn btn-danger" id="loginBtn"
+            <a
+              href="#"
+              class="btn btn-danger d-none"
+              id="createProductBtn"
+              >Create Product</a
+            >
+            <a href="../login/login.html" class="btn btn-danger"
+             id="loginBtn"
               >Log in</a
             >
           </div>
@@ -256,6 +267,10 @@
       </div>
     </div>
 
+
+
+
+    
     <div class="container my-5">
       <h2 class="fw-bold">Promotion</h2>
     </div>
@@ -281,7 +296,7 @@
           <p class="text-danger">Offer expires in:</p>
           <div id="countdown" class="fs-4 fw-bold"></div>
           <div id="countdown-date" class="fs-5 mt-2 text-muted"></div>
-          <a href="#" class="btn btn-danger mt-3">Shop Now</a>
+          <a href="../shop/shop.html" class="btn btn-danger mt-3">Shop Now</a>
         </div>
       </div>
     </div>
@@ -347,52 +362,7 @@
       </div>
       <h3 class="mt-5"><span class="text-danger">Our Products</span></h3>
       <h2 class="fw-bold">Explore Our Products</h2>
-      <div class="row mt-4">
-        <div class="col-md-3">
-          <div class="product-card bg-light">
-            <img
-              src="../images/img1.jpg"
-              alt="Popular Products"
-              class="img-fluid"
-            />
-            <h5>Fitness</h5>
-            <p>iPad combines a magnificent 10.2-inch Retina display...</p>
-            <button class="btn btn-outline-dark label">Label</button>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="product-card bg-light">
-            <img src="../images/img2.avif" alt="iPad Pro" class="img-fluid" />
-            <h5>Yoga</h5>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit...</p>
-            <button class="btn btn-outline-dark label">Label</button>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="product-card bg-light">
-            <img
-              src="../images/img3.avif"
-              alt="Samsung Galaxy"
-              class="img-fluid"
-            />
-            <h5>Sports</h5>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit...</p>
-            <button class="btn btn-outline-dark label">Label</button>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="product-card dark-card">
-            <img
-              src="../images/img4.webp"
-              alt="Macbook Pro"
-              class="img-fluid"
-            />
-            <h5>Crossfit</h5>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit...</p>
-            <button class="btn btn-outline-light label">Label</button>
-          </div>
-        </div>
-      </div>
+      <div class="row mt-4" id="home-products"></div>
     </div>
 
 
@@ -531,47 +501,73 @@
 
 
     <script>
-      function startCountdown(hours) {
-        let countdownElement = document.getElementById("countdown");
-        let countdownDateElement = document.getElementById("countdown-date");
+      // Promo countdown - the single owner of #countdown on this page.
+      // The end date is computed programmatically: today + 3 days, 23:59:59.
+      // This declaration intentionally shadows startCountdown() from home.js,
+      // because home.js calls it again on DOMContentLoaded without arguments.
+      // The previous version required an `hours` argument, received `undefined`,
+      // produced an Invalid Date and rendered "NaN" every second.
+      let offerCountdownTimer = null;
 
-        let endTime = new Date();
-        endTime.setHours(endTime.getHours() + hours);
+      function startCountdown() {
+        const countdownElement = document.getElementById("countdown");
+        const countdownDateElement = document.getElementById("countdown-date");
+        if (!countdownElement) return;
 
-        function formatDate(date) {
-          let day = date.getDate().toString().padStart(2, "0");
-          let month = (date.getMonth() + 1).toString().padStart(2, "0");
-          let year = date.getFullYear();
-          let hours = date.getHours().toString().padStart(2, "0");
-          let minutes = date.getMinutes().toString().padStart(2, "0");
-          let seconds = date.getSeconds().toString().padStart(2, "0");
+        // Fixed promotion end date: 3 days from page load.
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + 3);
+        endDate.setHours(23, 59, 59, 0);
+        const endTime = endDate.getTime();
 
-          return `${day}.${month}.${year} ${hours}:${minutes}:${seconds}`;
+        const pad = (value) => String(value).padStart(2, "0");
+        const formatDate = (date) =>
+          `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ` +
+          `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+
+        if (countdownDateElement) {
+          countdownDateElement.textContent = `Ends on: ${formatDate(endDate)}`;
         }
 
-        countdownDateElement.innerHTML = `Ends on: ${formatDate(endTime)}`;
+        // Recomputes the remaining time. Returns false once the offer is over
+        // or the dates are unusable, so the caller can stop the interval.
+        const updateCountdown = () => {
+          const timeLeft = endTime - Date.now();
 
-        function updateCountdown() {
-          let now = new Date().getTime();
-          let timeLeft = endTime.getTime() - now;
-
-          let hours = Math.floor(timeLeft / (1000 * 60 * 60));
-          let minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-          let seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-
-          countdownElement.innerHTML = `${hours}h ${minutes}m ${seconds}s`;
-
-          if (timeLeft < 0) {
-            countdownElement.innerHTML = "Offer expired!";
-            countdownDateElement.innerHTML = "";
-          } else {
-            setTimeout(updateCountdown, 1000);
+          if (!Number.isFinite(timeLeft) || timeLeft <= 0) {
+            countdownElement.textContent = "Offer expired!";
+            if (countdownDateElement) countdownDateElement.textContent = "";
+            return false;
           }
+
+          const totalSeconds = Math.floor(timeLeft / 1000);
+          const days = Math.floor(totalSeconds / 86400);
+          const hours = Math.floor((totalSeconds % 86400) / 3600);
+          const minutes = Math.floor((totalSeconds % 3600) / 60);
+          const seconds = totalSeconds % 60;
+
+          countdownElement.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+          return true;
+        };
+
+        // Idempotent: home.js calls startCountdown() once more on
+        // DOMContentLoaded, so clear the old interval instead of stacking two.
+        if (offerCountdownTimer) {
+          clearInterval(offerCountdownTimer);
+          offerCountdownTimer = null;
         }
-        updateCountdown();
+
+        if (updateCountdown()) {
+          offerCountdownTimer = setInterval(() => {
+            if (!updateCountdown()) {
+              clearInterval(offerCountdownTimer);
+              offerCountdownTimer = null;
+            }
+          }, 1000);
+        }
       }
 
-      startCountdown(12);
+      startCountdown();
 
 
 
